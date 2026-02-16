@@ -1,0 +1,707 @@
+/* ============================================
+   PREMIUM COMPONENT STYLES
+   Academia Venta Sugestiva
+   ============================================ */
+
+/* ============================================
+   1. HEADER - PREMIUM GLASSMORPHISM
+   ============================================ */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(var(--blur-xl)) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1),
+        0 0 20px rgba(107, 127, 215, 0.1);
+    transition: all var(--transition-base);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) 0;
+    gap: var(--space-8);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: var(--font-bold);
+    font-size: var(--text-lg);
+    color: var(--dark-text-primary);
+    transition: transform var(--transition-fast);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-icon {
+    font-size: 1.75rem;
+    filter: drop-shadow(0 0 10px rgba(107, 127, 215, 0.5));
+}
+
+.logo-text {
+    letter-spacing: var(--tracking-tight);
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-xl);
+    color: var(--dark-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-glass);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    z-index: -1;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+.nav-link:hover {
+    color: var(--dark-text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.nav-icon {
+    font-size: 1.125rem;
+}
+
+/* User Info */
+.user-level {
+    display: flex;
+    align-items: center;
+}
+
+.level-badge {
+    padding: var(--space-2) var(--space-4);
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+    color: white;
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    box-shadow: var(--shadow-glow-amber);
+    letter-spacing: var(--tracking-wide);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ============================================
+   2. CARDS - PREMIUM GLASS EFFECT
+   ============================================ */
+
+.card-premium {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-glass);
+    transition: all 0.4s var(--ease-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.card-premium:hover::before {
+    opacity: 1;
+}
+
+.card-premium:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-glass-hover),
+        var(--shadow-glow-primary);
+    border-color: rgba(107, 127, 215, 0.5);
+}
+
+/* Module Card */
+.module-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-glass);
+    transition: all 0.4s var(--ease-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.module-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-glass-hover),
+        var(--shadow-glow-primary);
+    border-color: rgba(107, 127, 215, 0.5);
+}
+
+.module-icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 12px rgba(107, 127, 215, 0.4));
+    transition: transform var(--transition-base);
+}
+
+.module-card:hover .module-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.module-title {
+    font-size: var(--text-h3);
+    font-weight: var(--font-bold);
+    color: var(--dark-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.module-description {
+    color: var(--dark-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    flex-grow: 1;
+}
+
+.module-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.module-lessons {
+    font-size: var(--text-sm);
+    color: var(--dark-text-tertiary);
+    font-weight: var(--font-medium);
+}
+
+/* Stat Card */
+.stat-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    transition: all var(--transition-base);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glass-hover);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-glow-primary);
+    flex-shrink: 0;
+}
+
+.stat-content {
+    flex-grow: 1;
+}
+
+.stat-value {
+    font-size: var(--text-h2);
+    font-weight: var(--font-extrabold);
+    color: var(--dark-text-primary);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-display);
+}
+
+.stat-label {
+    font-size: var(--text-sm);
+    color: var(--dark-text-secondary);
+    font-weight: var(--font-medium);
+}
+
+/* Exercise Card */
+.exercise-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    transition: all 0.4s var(--ease-smooth);
+}
+
+.exercise-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-glass-hover),
+        var(--shadow-glow-primary);
+    border-color: rgba(107, 127, 215, 0.5);
+}
+
+.exercise-icon {
+    font-size: 4rem;
+    filter: drop-shadow(0 4px 12px rgba(107, 127, 215, 0.4));
+    transition: transform var(--transition-base);
+}
+
+.exercise-card:hover .exercise-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.exercise-card h3 {
+    font-size: var(--text-h4);
+    margin-bottom: var(--space-2);
+}
+
+.exercise-card p {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--dark-text-secondary);
+}
+
+/* ============================================
+   3. BUTTONS - PREMIUM EFFECTS
+   ============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+    border: none;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+/* Primary Button - Gradient with Shimmer */
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-md), var(--shadow-glow-primary);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-primary);
+    background: var(--gradient-primary-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Secondary Button - Glass Effect */
+.btn-secondary {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--dark-text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--gradient-glass-hover);
+    border-color: rgba(107, 127, 215, 0.5);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--dark-text-secondary);
+}
+
+.btn-ghost:hover {
+    background: var(--gradient-glass);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--dark-text-primary);
+}
+
+/* Back Button */
+.btn-back {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--dark-text-primary);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.btn-back:hover {
+    background: var(--gradient-glass-hover);
+    transform: translateX(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   4. PROGRESS BARS - PREMIUM GLOW
+   ============================================ */
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: visible;
+    position: relative;
+    box-shadow: var(--shadow-inner);
+}
+
+.progress-bar.small {
+    height: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-success);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    transition: width 1s var(--ease-smooth);
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    animation: shimmer 2s infinite;
+}
+
+.progress-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-glass);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    color: var(--dark-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+}
+
+.progress-percentage {
+    color: var(--accent-emerald);
+    font-weight: var(--font-bold);
+}
+
+/* ============================================
+   5. GRIDS & LAYOUTS
+   ============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-8);
+}
+
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-8);
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-6);
+}
+
+/* ============================================
+   6. MODAL - PREMIUM OVERLAY UI
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: var(--z-modal-backdrop);
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(var(--blur-md));
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--blur-xl)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin: auto;
+    padding: var(--space-8);
+    border-radius: var(--radius-2xl);
+    width: 100%;
+    max-width: 900px;
+    box-shadow: var(--shadow-2xl), var(--shadow-glow-primary);
+    position: relative;
+    transform: scale(0.95);
+    transition: transform var(--transition-base);
+    max-height: 90vh;
+    overflow-y: auto;
+    color: var(--dark-text-primary);
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    color: var(--dark-text-secondary);
+    float: right;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    line-height: 1;
+    background: transparent;
+    border: none;
+    padding: var(--space-2);
+    margin-top: -16px;
+    margin-right: -16px;
+}
+
+.modal-close:hover {
+    color: var(--accent-rose);
+    transform: rotate(90deg);
+}
+
+/* Lesson List Item - Correct Contrast */
+.lesson-card-item {
+    background: var(--dark-bg-secondary);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--neutral-400);
+    transition: all var(--transition-base);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lesson-card-item:hover {
+    transform: translateX(4px);
+    background: var(--dark-bg-tertiary);
+}
+
+.lesson-card-item.completed {
+    border-left-color: var(--accent-emerald);
+}
+
+.lesson-card-item h4 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--dark-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.lesson-card-item p {
+    color: var(--dark-text-secondary);
+    font-size: var(--text-sm);
+}
+
+/* ============================================
+   7. PAGE STRUCTURE
+   ============================================ */
+
+.main {
+    padding: var(--space-12) 0;
+    min-height: calc(100vh - 80px);
+}
+
+.page {
+    display: none;
+    animation: fadeInUp 0.6s var(--ease-smooth);
+}
+
+.page.active {
+    display: block;
+}
+
+.page-header {
+    margin-bottom: var(--space-12);
+}
+
+.page-title {
+    font-size: var(--text-display-lg);
+    font-weight: var(--font-extrabold);
+    color: var(--dark-text-primary);
+    margin-bottom: var(--space-4);
+    letter-spacing: var(--tracking-tighter);
+    line-height: var(--leading-tight);
+}
+
+.page-subtitle {
+    font-size: var(--text-lg);
+    color: var(--dark-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: 700px;
+}
+
+/* ============================================
+   8. RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        flex-direction: column;
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+    }
+
+    .stats-grid,
+    .modules-grid,
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: var(--text-h1);
+    }
+
+    .modal-content {
+        padding: var(--space-4);
+    }
+}

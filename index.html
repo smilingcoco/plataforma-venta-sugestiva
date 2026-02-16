@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia de Venta Sugestiva | Entrenamiento para Camareros</title>
+    <meta name="description" content="Plataforma de entrenamiento interactiva para dominar técnicas de venta sugestiva">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/lesson-styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">Academia Venta Sugestiva</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-link active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        Dashboard
+                    </button>
+                    <button class="nav-link" data-page="lessons">
+                        <span class="nav-icon">📚</span>
+                        Lecciones
+                    </button>
+                    <button class="nav-link" data-page="exercises">
+                        <span class="nav-icon">🎯</span>
+                        Ejercicios
+                    </button>
+                    <button class="nav-link" data-page="progress">
+                        <span class="nav-icon">📈</span>
+                        Progreso
+                    </button>
+                </nav>
+                <div class="user-info">
+                    <div class="user-level">
+                        <span class="level-badge">Nivel <span id="userLevel">1</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1 class="page-title">Hola, bienvenido/a 👋</h1>
+                    <p class="page-subtitle">¿Sabes ese momento incómodo cuando el cliente pide la cuenta y tú piensas
+                        "debería haberle ofrecido el postre"? Sí, ese. Todos hemos estado ahí. Esta academia existe
+                        porque yo también he estado en tu lugar. Vamos a cambiar eso juntos.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalXP">0</div>
+                            <div class="stat-label">Puntos XP</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value"><span id="completedLessons">0</span>/<span id="totalLessonsCount">0</span></div>
+                            <div class="stat-label">Lecciones Completadas</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="exercisesCompleted">0</div>
+                            <div class="stat-label">Ejercicios Realizados</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="badgesEarned">0</div>
+                            <div class="stat-label">Badges Desbloqueados</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="section">
+                    <h2 class="section-title">Tu Progreso</h2>
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <span>Progreso General</span>
+                            <span class="progress-percentage" id="overallProgress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modules Grid -->
+                <div class="section">
+                    <h2 class="section-title">Módulos de Aprendizaje</h2>
+                    <div class="modules-grid">
+                        <div class="module-card" data-module="fundamentos">
+                            <div class="module-icon">📖</div>
+                            <h3 class="module-title">Fundamentos</h3>
+                            <p class="module-description">Las escenas que te cambian la forma de atender mesa</p>
+                            <div class="module-progress">
+                                <div class="progress-bar small">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="module-lessons">0/? lecciones</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="navigateToModule('fundamentos')">Vamos allá
+                                →</button>
+                        </div>
+
+                        <div class="module-card" data-module="tecnicas">
+                            <div class="module-icon">🎨</div>
+                            <h3 class="module-title">Técnicas Específicas</h3>
+                            <p class="module-description">Qué decir y cuándo decirlo cuando el servicio aprieta</p>
+                            <div class="module-progress">
+                                <div class="progress-bar small">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="module-lessons">0/? lecciones</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="navigateToModule('tecnicas')">Vamos allá →</button>
+                        </div>
+
+                        <div class="module-card" data-module="frases">
+                            <div class="module-icon">💬</div>
+                            <h3 class="module-title">Guión de Frases</h3>
+                            <p class="module-description">Respuestas listas para sonar natural bajo presión</p>
+                            <div class="module-progress">
+                                <div class="progress-bar small">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="module-lessons">0/? lecciones</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="navigateToModule('frases')">Vamos allá →</button>
+                        </div>
+
+                        <div class="module-card" data-module="errores">
+                            <div class="module-icon">⚠️</div>
+                            <h3 class="module-title">Errores Comunes</h3>
+                            <p class="module-description">Los fallos que enfrían una mesa y cómo darles la vuelta</p>
+                            <div class="module-progress">
+                                <div class="progress-bar small">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="module-lessons">0/? lecciones</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="navigateToModule('errores')">Vamos allá →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges Section -->
+                <div class="section">
+                    <h2 class="section-title">Tus Logros</h2>
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- Badges will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Page -->
+            <div id="lessons-page" class="page">
+                <div class="page-header">
+                    <button class="btn-back" onclick="navigateTo('dashboard')">← Volver</button>
+                    <h1 class="page-title">Lecciones</h1>
+                </div>
+                <div id="lessonsContent">
+                    <!-- Content will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Exercises Page -->
+            <div id="exercises-page" class="page">
+                <div class="page-header">
+                    <button class="btn-back" onclick="navigateTo('dashboard')">← Volver</button>
+                    <h1 class="page-title">Ejercicios Interactivos</h1>
+                </div>
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <div class="exercise-icon">🎭</div>
+                        <h3>Simulador Role-Playing</h3>
+                        <p>¿Listo para practicar sin que nadie te juzgue? Aquí vas a enfrentarte a situaciones reales y
+                            descubrir qué funciona (y qué no).</p>
+                        <button class="btn btn-primary" onclick="startRolePlay()">Hora de practicar 💪</button>
+                    </div>
+                    <div class="exercise-card">
+                        <div class="exercise-icon">❓</div>
+                        <h3>Quiz de Conocimientos</h3>
+                        <p>Vamos a ver qué has aprendido. Sin presión, solo tú y las preguntas. (Y sí, hay feedback
+                            inmediato)</p>
+                        <button class="btn btn-primary" onclick="startQuiz()">Ponme a prueba ✓</button>
+                    </div>
+                    <div class="exercise-card">
+                        <div class="exercise-icon">🗣️</div>
+                        <h3>Práctica de Frases</h3>
+                        <p>Las mejores frases que funcionan de verdad. Practícalas hasta que salgan naturales, no
+                            memorizadas.</p>
+                        <button class="btn btn-primary" onclick="startPhraseTraining()">Vamos a practicar 🗣️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progress-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">Tu Progreso Detallado</h1>
+                </div>
+
+                <div class="certification-section">
+                    <h2 class="section-title">Certificación</h2>
+                    <div class="certification-grid">
+                        <div class="cert-card" id="cert-nivel1">
+                            <div class="cert-badge">🥉</div>
+                            <h3>Nivel 1: Fundamentos</h3>
+                            <p>Completar módulos 1-2 con 80%+</p>
+                            <div class="cert-status locked">🔒 Bloqueado</div>
+                        </div>
+                        <div class="cert-card" id="cert-nivel2">
+                            <div class="cert-badge">🥈</div>
+                            <h3>Nivel 2: Competente</h3>
+                            <p>Completar módulos 3-4 con 85%+</p>
+                            <div class="cert-status locked">🔒 Bloqueado</div>
+                        </div>
+                        <div class="cert-card" id="cert-nivel3">
+                            <div class="cert-badge">🥇</div>
+                            <h3>Nivel 3: Experto</h3>
+                            <p>Completar todos los módulos con 90%+</p>
+                            <div class="cert-status locked">🔒 Bloqueado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Estadísticas de Aprendizaje</h2>
+                    <div class="stats-detailed">
+                        <div class="stat-detail-card">
+                            <h4>Tiempo Total de Estudio</h4>
+                            <p class="stat-big" id="studyTime">0 horas</p>
+                        </div>
+                        <div class="stat-detail-card">
+                            <h4>Racha Actual</h4>
+                            <p class="stat-big" id="currentStreak">0 días</p>
+                        </div>
+                        <div class="stat-detail-card">
+                            <h4>Precisión en Quiz</h4>
+                            <p class="stat-big" id="quizAccuracy">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for exercises -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="data/lessons.js"></script>
+    <script src="data/exercises.js"></script>
+    <script src="data/badges.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

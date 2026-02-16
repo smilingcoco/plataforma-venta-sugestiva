@@ -1,0 +1,316 @@
+/* ============================================
+   LESSON STYLES - PREMIUM CONTENT
+   Academia Venta Sugestiva
+   ============================================ */
+
+/* Typography & Content Layout */
+#lessonsContent {
+    line-height: var(--leading-relaxed);
+    color: var(--dark-text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#lessonsContent h2 {
+    font-size: var(--text-h2);
+    margin-bottom: var(--space-6);
+    color: var(--dark-text-primary);
+    position: relative;
+    display: inline-block;
+}
+
+#lessonsContent h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+#lessonsContent h3 {
+    font-size: var(--text-h3);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+    color: var(--primary-300);
+}
+
+#lessonsContent p {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+}
+
+#lessonsContent ul,
+#lessonsContent ol {
+    margin-bottom: var(--space-6);
+    padding-left: var(--space-6);
+}
+
+#lessonsContent li {
+    margin-bottom: var(--space-3);
+    position: relative;
+}
+
+#lessonsContent li::marker {
+    color: var(--primary-400);
+}
+
+/* Premium Strong Text */
+#lessonsContent strong {
+    color: var(--accent-emerald);
+    font-weight: var(--font-bold);
+}
+
+/* ============================================
+   CONTENT BOXES - GLASSMORPHISM
+   ============================================ */
+
+/* Base Box Style */
+.tip-box,
+.warning-box,
+.highlight-box,
+.error-example {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    margin: var(--space-8) 0;
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-glass);
+    transition: transform var(--transition-base);
+}
+
+.tip-box:hover,
+.warning-box:hover,
+.highlight-box:hover,
+.error-example:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glass-hover);
+}
+
+/* Tip Box - Blue/Primary */
+.tip-box {
+    background: linear-gradient(135deg, rgba(107, 127, 215, 0.15) 0%, rgba(107, 127, 215, 0.05) 100%);
+    border-left: 4px solid var(--primary-500);
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.tip-box h4 {
+    color: var(--primary-200);
+    /* Lighter blue for contrast */
+    margin-bottom: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Warning Box - Amber */
+.warning-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border-left: 4px solid var(--accent-amber);
+    box-shadow: var(--shadow-glow-amber);
+}
+
+.warning-box h4 {
+    color: var(--accent-amber);
+}
+
+/* Highlight Box - Emerald/Success */
+.highlight-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-left: 4px solid var(--accent-emerald);
+    box-shadow: var(--shadow-glow-success);
+}
+
+.highlight-box h4 {
+    color: var(--accent-emerald);
+}
+
+/* Error Example - Rose/Red */
+.error-example {
+    background: linear-gradient(135deg, rgba(251, 113, 133, 0.15) 0%, rgba(251, 113, 133, 0.05) 100%);
+    border-left: 4px solid var(--accent-rose);
+    box-shadow: 0 0 20px rgba(251, 113, 133, 0.2);
+}
+
+.error-example h4 {
+    color: var(--accent-rose);
+}
+
+/* Quote Highlights - Maider style phrases */
+.quote-box {
+    text-align: center;
+    margin: var(--space-10) 0;
+    padding: var(--space-8);
+    background: rgba(107, 127, 215, 0.05);
+    border-radius: var(--radius-2xl);
+    border: 1px dashed rgba(107, 127, 215, 0.3);
+}
+
+.quote-box p {
+    font-size: var(--text-h3) !important;
+    font-weight: var(--font-bold) !important;
+    color: #60A5FA !important;
+    /* High contrast sky blue */
+    line-height: var(--leading-tight) !important;
+    font-style: italic;
+    background: linear-gradient(135deg, #60A5FA 0%, #93C5FD 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0 !important;
+}
+
+/* ============================================
+   INTERACTIVE ELEMENTS
+   ============================================ */
+
+/* Comparison Grid */
+.comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin: var(--space-8) 0;
+}
+
+.comparison-item {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(var(--blur-md));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-item.bad {
+    background: rgba(251, 113, 133, 0.05);
+    border-color: rgba(251, 113, 133, 0.3);
+}
+
+.comparison-item.good {
+    background: rgba(16, 185, 129, 0.05);
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: var(--shadow-glow-success);
+}
+
+.comparison-item h4 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-lg);
+}
+
+.comparison-item.bad h4 {
+    color: var(--accent-rose);
+}
+
+.comparison-item.good h4 {
+    color: var(--accent-emerald);
+}
+
+/* Timing Table */
+.timing-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: var(--space-8) 0;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    backdrop-filter: blur(var(--blur-md));
+    box-shadow: var(--shadow-glass);
+}
+
+.timing-table th,
+.timing-table td {
+    padding: var(--space-4) var(--space-6);
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timing-table th {
+    background: rgba(10, 14, 39, 0.6);
+    color: var(--primary-300);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+}
+
+.timing-table tr {
+    background: rgba(255, 255, 255, 0.02);
+    transition: background var(--transition-fast);
+}
+
+.timing-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.timing-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Word Tags Grid */
+.word-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-6) 0;
+}
+
+.word-tag {
+    padding: var(--space-2) var(--space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--primary-200);
+    transition: all var(--transition-fast);
+    cursor: default;
+}
+
+.word-tag:hover {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: var(--shadow-glow-primary);
+}
+
+/* Before/After Visualization */
+.before-after {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: var(--space-8) 0;
+}
+
+.before-after>div {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-base);
+}
+
+.before-after .before {
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 4px solid var(--neutral-500);
+}
+
+.before-after .after {
+    background: var(--gradient-glass);
+    border-left: 4px solid var(--accent-emerald);
+    box-shadow: var(--shadow-glow-success);
+}
+
+.before-after .after:hover {
+    transform: scale(1.02);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+
+    #lessonsContent {
+        padding: 0 var(--space-2);
+    }
+}
